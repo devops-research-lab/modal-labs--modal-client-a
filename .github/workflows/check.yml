@@ -1,49 +1,36 @@
 name: Check
-on: push
-
 jobs:
   link:
     name: Ruff linting
-    runs-on: ubuntu-20.04
-
+    runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3
-
-      - uses: ./.github/actions/setup-cached-python
-        with:
-          version: "3.10"
-
-      - run: inv lint
-
+    - uses: actions/checkout@v3
+    - uses: ./.github/actions/setup-cached-python
+      with:
+        version: '3.10'
+    - run: inv lint
   type_check:
     name: Static type checks
-    runs-on: ubuntu-20.04
-
+    runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3
-
-      - uses: ./.github/actions/setup-cached-python
-        with:
-          version: "3.10"
-
-      - run: inv protoc
-
-      - run: pip install -e .  # gets all dependencies and the package itself into python env
-
-      - name: Build type stubs
-        run: inv type-stubs
-
-      - run: inv type-check
-
+    - uses: actions/checkout@v3
+    - uses: ./.github/actions/setup-cached-python
+      with:
+        version: '3.10'
+    - run: inv protoc
+    - run: pip install -e .
+    - name: Build type stubs
+      run: inv type-stubs
+    - run: inv type-check
   check-copyright:
     name: Check copyright
-    runs-on: ubuntu-20.04
-
+    runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3
-
-      - uses: ./.github/actions/setup-cached-python
-        with:
-          version: "3.10"
-
-      - run: inv check-copyright
+    - uses: actions/checkout@v3
+    - uses: ./.github/actions/setup-cached-python
+      with:
+        version: '3.10'
+    - run: inv check-copyright
+'on':
+  push: null
+  workflow_dispatch: null
